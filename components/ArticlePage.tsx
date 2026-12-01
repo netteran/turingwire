@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ImpactBadge } from "./ImpactBadge";
 import { ShareButtons } from "./ShareButtons";
 import { splitArticleBodyForAd } from "@/lib/articleBody";
-import { ArticleAd } from "./ArticleAd";
 import {
   getAdjacentArticles,
   getArticle,
@@ -256,13 +255,10 @@ export async function ArticlePage({
         dangerouslySetInnerHTML={{ __html: bodyIntroHtml }}
       />
       {bodyRestHtml && (
-        <>
-          <ArticleAd key={article.id} />
-          <div
-            className="tw-prose prose-article"
-            dangerouslySetInnerHTML={{ __html: bodyRestHtml }}
-          />
-        </>
+        <div
+          className="tw-prose prose-article"
+          dangerouslySetInnerHTML={{ __html: bodyRestHtml }}
+        />
       )}
 
       <div className="mt-10 pt-6 border-t tw-border flex items-center gap-3">

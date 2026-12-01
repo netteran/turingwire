@@ -159,6 +159,18 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${site.googleAnalyticsId}');`}
         </Script>
+
+        {/* Infolinks ads: must stay the last element before </body>. */}
+        <script
+          type="text/javascript"
+          dangerouslySetInnerHTML={{
+            __html: " var infolinks_pid = 3450136; var infolinks_wsid = 0; ",
+          }}
+        />
+        <script
+          type="text/javascript"
+          src="//resources.infolinks.com/js/infolinks_main.js"
+        />
       </body>
     </html>
   );

@@ -7,7 +7,6 @@ import { PostCard } from "@/components/PostCard";
 import { BreakingStrip } from "@/components/BreakingStrip";
 import { DayLabel } from "@/components/DayLabel";
 import { PartnerSpotlight } from "@/components/PartnerSpotlight";
-import { FeedAd } from "@/components/FeedAd";
 import { AiIndexCard } from "@/components/AiIndexCard";
 import { TopMovers } from "@/components/TopMovers";
 import { StocksBootstrap } from "@/components/StocksBootstrap";
@@ -98,7 +97,7 @@ export default async function HomePage() {
                 </p>
               </div>
             ) : (
-              groups.map((group, groupIndex) => (
+              groups.map((group) => (
                 <div className="mb-8" key={group.date}>
                   <h2
                     className="text-xs font-mono uppercase tracking-widest tw-muted mb-3 flex items-center gap-3"
@@ -114,12 +113,9 @@ export default async function HomePage() {
                     />
                   </h2>
                   <div className="space-y-3">
-                    {group.items.map((post, postIndex) => (
+                    {group.items.map((post) => (
                       <div key={post.id}>
                         <PostCard post={post} />
-                        {groupIndex === 0 && postIndex === 0 && (
-                          <FeedAd />
-                        )}
                       </div>
                     ))}
                   </div>
